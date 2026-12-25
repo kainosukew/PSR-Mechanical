@@ -274,16 +274,15 @@
         }
       ],
       games: [
-  {
-    label: "Krillion",
-    url: "https://krillion.io/"
-  },
-  {
-    label: "Jinxed",
-    url: "https://jinxed.party/"
-  }
-]      
-    }
+        {
+          label: "Krillion",
+          url: "https://krillion.io/"
+        },
+        {
+          label: "Jinxed",
+          url: "https://jinxed.party/"
+        }
+      ]
     };
 
     function createLink(item, className) {
@@ -322,7 +321,9 @@
     });
 
     const footerLinks = document.getElementById("footer-links");
-    footerLinks.appendChild(createLink(SITE_CONFIG.safetyQuiz, "policy-link"));
+    SITE_CONFIG.games.forEach((game) => {
+      footerLinks.appendChild(createLink(game, "policy-link"));
+    });
   </script>
 </body>
 </html>
